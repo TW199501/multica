@@ -7,6 +7,7 @@ import { SearchCommand } from "@multica/views/search";
 import { FloatingChat } from "@multica/views/chat/floating-chat";
 import { DockedChatLayout } from "@multica/views/chat/docked-chat-layout";
 import { StarPrompt } from "@multica/views/star-prompt";
+import { WhatsNewDeck } from "@multica/views/whats-new";
 import { WebNotificationBridge } from "@/components/web-notification-bridge";
 import { WorkspaceDocumentTitle } from "@/platform/workspace-document-title";
 
@@ -27,6 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <WebNotificationBridge />
             <FloatingChat />
             <StarPrompt />
+            <WhatsNewDeck />
           </>
         }
       >
