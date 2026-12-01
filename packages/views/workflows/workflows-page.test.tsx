@@ -70,7 +70,7 @@ describe("WorkflowsPage", () => {
 
     const header = screen.getByRole("banner");
     expect(within(header).getByRole("heading", { level: 1, name: "Workflows" })).toBeTruthy();
-    expect(header.querySelector("[data-slot='sidebar-trigger']")).not.toBeNull();
+    expect(header.querySelector("[data-sidebar='trigger']")).not.toBeNull();
     expect(within(header).getByRole("button", { name: /New/ })).toBeTruthy();
     // The header carries the title; the body does not repeat it.
     expect(screen.getAllByRole("heading", { name: "Workflows" })).toHaveLength(1);
@@ -82,7 +82,7 @@ describe("WorkflowsPage", () => {
 
     const header = screen.getByRole("banner");
     expect(within(header).getByRole("heading", { level: 1, name: "Workflows" })).toBeTruthy();
-    expect(header.querySelector("[data-slot='sidebar-trigger']")).not.toBeNull();
+    expect(header.querySelector("[data-sidebar='trigger']")).not.toBeNull();
     expect(screen.getByTestId("workflow-editor")).toBeTruthy();
   });
 });

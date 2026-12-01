@@ -2,6 +2,7 @@ export {
   ApiClient,
   aiErrorCode,
   ApiError,
+  BatchOpsUnsupportedError,
   clientErrorMessage,
   dispatchReasonCode,
   errorCode,

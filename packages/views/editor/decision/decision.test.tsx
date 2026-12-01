@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { WorkspaceSlugProvider } from "@multica/core/paths";
 import { useCommentComposerStore, useCommentDraftStore } from "@multica/core/issues/stores";
@@ -109,9 +109,18 @@ const reply: ComposerCase = {
 const composers = [chat, comment, reply];
 
 async function typeInto(composer: ComposerCase, text: string) {
-  if (composer.shell) fireEvent.click(screen.getByTestId(composer.shell));
+  const shell = composer.shell ? screen.queryByTestId(composer.shell) : null;
+  if (shell) fireEvent.click(shell);
   const editor = (await screen.findByTestId("editor")) as HTMLTextAreaElement;
   fireEvent.change(editor, { target: { value: text } });
+  return editor;
+}
+
+/** Open the composer with focus in it; the reply box shows its toolbar only then. */
+async function openComposer(composer: ComposerCase) {
+  if (composer.shell) fireEvent.click(screen.getByTestId(composer.shell));
+  const editor = await screen.findByTestId("editor");
+  act(() => editor.focus());
   return editor;
 }
 
@@ -210,8 +219,7 @@ describe("DecisionBar in composers", () => {
       const user = userEvent.setup();
       const send = vi.fn().mockResolvedValue("comment-1");
       composer.render(send);
-      if (composer.shell) fireEvent.click(screen.getByTestId(composer.shell));
-      await screen.findByTestId("editor");
+      await openComposer(composer);
       expect(composerSendButton()).toBeDisabled();
 
       await choose(user, "決議", "再議討論");
@@ -226,6 +234,7 @@ describe("DecisionBar in composers", () => {
       const user = userEvent.setup();
       const send = vi.fn().mockResolvedValue("comment-1");
       composer.render(send);
+      await openComposer(composer);
       const trigger = screen.getByRole("combobox", { name: "決議" });
       expect(trigger).toHaveTextContent("請決定");
       expect(within(trigger).getByText("請決定")).toHaveClass("text-muted-foreground");
